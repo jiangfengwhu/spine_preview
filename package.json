@@ -1,0 +1,34 @@
+{
+  "name": "spine-preview",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "gen:spine-catalog": "node scripts/generate-spine-catalog.mjs",
+    "gen:monster-catalog": "node scripts/generate-monster-catalog.mjs",
+    "gen:weapon-catalog": "node scripts/generate-weapon-catalog.mjs",
+    "gen:catalog": "npm run gen:spine-catalog && npm run gen:monster-catalog && npm run gen:weapon-catalog",
+    "cleanup:spines": "node scripts/cleanup-spines.mjs",
+    "cleanup:tcx": "node scripts/cleanup-spines.mjs",
+    "predev": "npm run gen:catalog",
+    "prebuild": "npm run gen:catalog"
+  },
+  "dependencies": {
+    "@pixi/react": "^7.1.2",
+    "pixi-spine": "^4.0.6",
+    "pixi.js": "^7.4.3",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^24.12.3",
+    "@types/react": "^18.3.31",
+    "@types/react-dom": "^18.3.7",
+    "@vitejs/plugin-react": "^6.0.1",
+    "typescript": "~6.0.2",
+    "vite": "^8.0.12"
+  }
+}
